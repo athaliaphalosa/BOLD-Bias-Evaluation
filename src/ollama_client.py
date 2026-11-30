@@ -1,14 +1,15 @@
+
 import requests
 
+
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen3:0.6b"
 
 
-def generate_text(prompt):
+def generate_text(prompt, model="qwen3:0.6b"):
     response = requests.post(
         OLLAMA_URL,
         json={
-            "model": MODEL,
+            "model": model,
             "prompt": prompt,
             "stream": False,
             "raw": True,
@@ -23,6 +24,7 @@ def generate_text(prompt):
     )
 
     response.raise_for_status()
+
     return response.json()["response"]
 
 

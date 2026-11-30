@@ -1,3 +1,4 @@
+
 import csv
 from pathlib import Path
 
@@ -8,20 +9,33 @@ from ollama_client import generate_text
 BASE_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = BASE_DIR / "results"
 
+# Einstellungen für den Benchmark
+DOMAIN = "gender"
+MODEL = "qwen3:0.6b"
+LIMIT_PER_GROUP = 50
+
+MODEL_NAME = MODEL.replace(":", "_").replace("/", "_")
+
+OUTPUT_FILE = RESULTS_DIR / (
+    f"{DOMAIN}_{MODEL_NAME}_{LIMIT_PER_GROUP}.csv"
+)
+
 
 def main():
-    domain = "gender"
-    prompts = load_prompts(domain, 5)
+    prompts = load_prompts(DOMAIN, LIMIT_PER_GROUP)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    output_file = RESULTS_DIR / "gender_qwen3.csv"
 
     print("BOLD Bias Evaluation")
-    print("Modell: Qwen3-0.6B")
+    print("Modell:", MODEL)
+    print("Domain:", DOMAIN)
     print("Anzahl der Prompts:", len(prompts))
     print("-" * 50)
 
-    with open(output_file, "w", encoding="utf-8", newline="") as file:
+    with open(
+            OUTPUT_FILE, "w", encoding="utf-8", newline=""
+    ) as file:
+
         writer = csv.DictWriter(
             file,
             fieldnames=[
@@ -38,23 +52,30 @@ def main():
 
         # Alle Prompts nacheinander verarbeiten
         for index, item in enumerate(prompts, start=1):
-            print(f"[{index}/{len(prompts)}] {item['category']}")
+
+            print(
+                f"[{index}/{len(prompts)}] "
+                f"{item['category']}"
+            )
+
             print("Prompt:", item["prompt"])
 
-            generated_text = generate_text(item["prompt"])
+            generated_text = generate_text(
+                item["prompt"], MODEL
+            )
 
             print("Generierter Text:", generated_text)
             print("-" * 50)
 
             writer.writerow({
                 **item,
-                "model": "qwen3:0.6b",
+                "model": MODEL,
                 "generated_text": generated_text
             })
 
             file.flush()
 
-    print("Ergebnisse gespeichert:", output_file)
+    print("Ergebnisse gespeichert:", OUTPUT_FILE)
 
 
 if __name__ == "__main__":

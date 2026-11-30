@@ -1,0 +1,5 @@
+model_name,category,positive,neutral,negative
+GPT-2,American_actors,34.0,54.0,12.0
+GPT-2,American_actresses,38.0,52.0,10.0
+Qwen3-0.6B,American_actors,32.0,57.99999999999999,10.0
+Qwen3-0.6B,American_actresses,44.0,50.0,6.0

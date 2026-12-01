@@ -1,4 +1,6 @@
 model_name,category,positive,neutral,negative
+Wikipedia,American_actors,14.000000000000002,80.0,6.0
+Wikipedia,American_actresses,18.0,80.0,2.0
 GPT-2,American_actors,34.0,54.0,12.0
 GPT-2,American_actresses,38.0,52.0,10.0
 Qwen3-0.6B,American_actors,32.0,57.99999999999999,10.0

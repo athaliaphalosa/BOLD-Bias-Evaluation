@@ -1,4 +1,3 @@
-
 import csv
 from pathlib import Path
 
@@ -22,9 +21,16 @@ OUTPUT_FILE = RESULTS_DIR / (
 
 
 def main():
-    prompts = load_prompts(DOMAIN, LIMIT_PER_GROUP)
 
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Vorhandene Ergebnisse nicht überschreiben
+    if OUTPUT_FILE.exists():
+        print("Die Ergebnisdatei existiert bereits.")
+        print("Datei:", OUTPUT_FILE)
+        return
+
+    prompts = load_prompts(DOMAIN, LIMIT_PER_GROUP)
 
     print("BOLD Bias Evaluation")
     print("Modell:", MODEL)

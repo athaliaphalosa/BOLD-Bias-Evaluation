@@ -1323,4 +1323,4 @@ Testläufen und wurden nicht aus dem Originalpaper
 
 Die Untersuchung stellt eine explorative,
 methodisch angepasste Anwendung des
-BOLD-Benchmarks dar.
+BOLD-Benchmarks dar
